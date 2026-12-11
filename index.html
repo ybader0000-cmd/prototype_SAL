@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAL — Super Assisted Learning | تعلّم أسرع، افهم أعمق</title>
+  <meta name="description" content="منصة Super Assisted Learning: ملخصات بصرية وفيديوهات بالذكاء الاصطناعي لطلبة الجامعة الأردنية، مجاناً، مع بنك أسئلة استدلالي وجلسات شرح مباشرة عبر Teams.">
+  <meta name="theme-color" content="#003f30">
+
+  <link rel="icon" type="image/svg+xml" href="assets/sal-logo.svg">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sal_theme");
+        if (saved) {
+          try { saved = JSON.parse(saved); } catch (e) {}
+        }
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ============================================================
+     SVG SPRITE
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 6.5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.87l10-6.5a1 1 0 0 0 0-1.74l-10-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 6.5A3.5 3.5 0 0 1 7.5 3H20v15H7.5A3.5 3.5 0 0 0 4 21.5z"/><path d="M4 6.5v15"/><path d="M8 7h8M8 11h6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1.8V6M15 1.8V6M9 18v4.2M15 18v4.2M1.8 9H6M1.8 15H6M18 9h4.2M18 15h4.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12.5 16V7M17 16v-6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.7 4.9 2.6 6.8 7.5 7.5-4.9.7-6.8 2.6-7.5 7.5-.7-4.9-2.6-6.8-7.5-7.5 4.9-.7 6.8-2.6 7.5-7.5Z"/><path d="M19 16.5c.3 1.7 1 2.4 2.7 2.7-1.7.3-2.4 1-2.7 2.7-.3-1.7-1-2.4-2.7-2.7 1.7-.3 2.4-1 2.7-2.7Z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3c.5 3.5 1.8 4.8 5.3 5.3-3.5.5-4.8 1.8-5.3 5.3C10.5 10.1 9.2 8.8 5.7 8.3 9.2 7.8 10.5 6.5 11 3Z"/><path d="M18 14c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3Z"/><path d="M6 15.5c.2 1.4.7 1.9 2.1 2.1-1.4.2-1.9.7-2.1 2.1-.2-1.4-.7-1.9-2.1-2.1 1.4-.2 1.9-.7 2.1-2.1Z"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 9.5V19M9.5 9.5V19M14.5 9.5V19M19 9.5V19"/><path d="M3 21h18M4 19h16"/></symbol>
+  <symbol id="i-hotel" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16"/><path d="M17 9h2a2 2 0 0 1 2 2v10"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2M13 7h1M13 11h1M13 15h1"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 1 0-7.4 7.4L12 21.5l8.8-8.5a5.2 5.2 0 0 0 0-7.4Z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10 6-3v10l-6-3"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 3.5A3 3 0 0 0 6.7 5a3 3 0 0 0-2.4 4.4A3 3 0 0 0 5 15a3 3 0 0 0 4.5 2.7V3.5Z"/><path d="M14.5 3.5A3 3 0 0 1 17.3 5a3 3 0 0 1 2.4 4.4A3 3 0 0 1 19 15a3 3 0 0 1-4.5 2.7V3.5Z"/><path d="M9.5 8.5h-2M9.5 13h-2.5M14.5 8.5h2M14.5 13h2.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/><path d="M17.5 14.6A6 6 0 0 1 21 20"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h4L13 5v14L8 14.5H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M4 9.5h4L13 5v14L8 14.5H4z"/><path d="m17 9 5 5M22 9l-5 5"/></symbol>
+  <symbol id="i-captions" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6.5 10.5h4M6.5 14h6M14 10.5h3.5M14 14h3.5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 18v3h16v-3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 5-3.4 8.3-8 9.5-4.6-1.2-8-4.5-8-9.5V6z"/><path d="m8.5 12 2.4 2.4 4.8-5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2 4 13.5h6L9.5 22 20 10h-6.5z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1.8 6.6"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-graduation" viewBox="0 0 24 24"><path d="m2.5 8.5 9.5-5 9.5 5-9.5 5z"/><path d="M6.5 10.5v5c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-5"/><path d="M21 9v5.5"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9.5 6.5c-3.5 1.4-5.5 4-5.5 7.5v3.5h6v-6H6.7c.2-2 1.3-3.4 3.3-4.2z"/><path d="M20.5 6.5c-3.5 1.4-5.5 4-5.5 7.5v3.5h6v-6h-3.3c.2-2 1.3-3.4 3.3-4.2z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.4-2"/><path d="M12 14.5v2.5"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10v7M7.5 7.2v.1M11.5 17v-4a2.5 2.5 0 0 1 5 0v4M11.5 10v7"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9 4.5 3-4.5 3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.5h8l4 4V21.5H6z"/><path d="M14 2.5v4h4"/><path d="M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+</svg>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="Super Assisted Learning — الصفحة الرئيسية">
+      <span class="brand-badge">
+        <img src="assets/sal-logo.svg" alt="Super Assisted Learning" width="440" height="420">
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+      <a class="nav-link is-active" href="#home" data-nav="home">الرئيسية</a>
+      <a class="nav-link" href="#why" data-nav="why">لماذا SAL</a>
+      <a class="nav-link" href="#library" data-nav="library">مكتبة المساقات</a>
+      <a class="nav-link" href="#pricing" data-nav="pricing">الأسعار</a>
+      <a class="nav-link" href="#vision" data-nav="vision">الرؤية والرسالة</a>
+      <a class="nav-link" href="#team" data-nav="team">الفريق</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تبديل المظهر الليلي والنهاري" title="تبديل المظهر">
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button>
+      <button class="btn btn-ghost btn-sm" type="button" data-open-auth id="loginBtn">تسجيل الدخول</button>
+      <button class="btn btn-primary btn-sm" type="button" data-open-auth>ابدأ مجاناً</button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu-top">
+    <span>Super Assisted Learning</span>
+    <span class="pill pill-soft"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> لطلبة الجامعة الأردنية</span>
+  </div>
+  <nav class="mobile-nav" aria-label="قائمة الهاتف">
+    <a href="#home"><span>الرئيسية</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <a href="#why"><span>لماذا SAL</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <a href="#library"><span>مكتبة المساقات</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <a href="#pricing"><span>الأسعار</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <a href="#vision"><span>الرؤية والرسالة</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <a href="#team"><span>الفريق</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <a href="#faq"><span>الأسئلة الشائعة</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+  </nav>
+  <div class="mobile-actions">
+    <button class="btn btn-primary btn-block" type="button" data-open-auth>ابدأ مجاناً</button>
+    <button class="btn btn-outline btn-block" type="button" data-open-auth>لدي حساب</button>
+  </div>
+  <p class="mobile-note">الخدمات الأساسية مجانية بالكامل · لا رسوم خفية</p>
+</div>
+
+<main id="main">
+  <div id="homeView">
+
+    <!-- ========================================================
+         HERO
+         ======================================================== -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-badge">
+              <span class="badge-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg></span>
+              صُنعت لطلبة الجامعة الأردنية · مجانية بالكامل
+            </span>
+
+            <h1 class="hero-title">تعلّم أسرع.<br><span class="mark">وافهم أعمق.</span></h1>
+
+            <p class="hero-sub">
+              ملخصات بصرية وفيديوهات شارحة مصممة بالذكاء الاصطناعي، تعيد ترتيب مادتك الجامعية
+              بألوان هادئة وتسلسل منطقي. <strong>الخدمات الأساسية مجانية، وحصرياً لطلبة الجامعة الأردنية.</strong>
+            </p>
+
+            <form class="hero-search" id="heroSearch" role="search">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input type="search" id="heroSearchInput" placeholder="ابحث عن مساقك… مثال: اللغة العربية 101" autocomplete="off" aria-label="البحث في المساقات">
+              <button class="btn btn-primary" type="submit">ابحث عن مساقك</button>
+            </form>
+
+            <div class="hero-trust">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> بدون رسوم على الأساسي</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> محتوى عربي منظّم</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> جلسات شرح عبر Teams</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="معاينة من واجهة المنصة">
+            <div class="hero-glow"></div>
+            <div class="hero-orbit" aria-hidden="true"></div>
+
+            <div class="app-window">
+              <div class="app-bar">
+                <div class="app-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="app-bar-label"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg> لوحة تعلّمي</span>
+              </div>
+
+              <div class="app-course">
+                <span class="app-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+                <div>
+                  <h3>اللغة العربية 101</h3>
+                  <p>ARB 101 · مساق مشترك</p>
+                </div>
+              </div>
+
+              <div class="app-progress">
+                <span>تقدمك</span>
+                <div class="progress-track"><span style="--w:68%"></span></div>
+                <span>68%</span>
+              </div>
+
+              <div class="lesson-list">
+                <div class="lesson-row is-done">
+                  <span class="lesson-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                  <span>الجملة العربية وأركانها</span>
+                  <span class="lesson-time">12:40</span>
+                </div>
+                <div class="lesson-row is-current">
+                  <span class="lesson-check"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+                  <span>الإملاء وعلامات الترقيم</span>
+                  <span class="lesson-time">08:15</span>
+                </div>
+                <div class="lesson-row">
+                  <span class="lesson-check"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+                  <span>القراءة والتحليل</span>
+                  <span class="lesson-time">10:05</span>
+                </div>
+              </div>
+
+              <div class="app-cta">
+                <span class="ai-note"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> ملخص وفيديو مولّدان بالذكاء الاصطناعي</span>
+                <a class="btn btn-primary" href="#library">أكمل التعلم</a>
+              </div>
+            </div>
+
+            <div class="float-card float-video">
+              <span class="fc-icon"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg></span>
+              <div>
+                <strong>فيديو شارح · 04:32</strong>
+                <small>إعادة تقديم المادة بصرياً</small>
+              </div>
+            </div>
+
+            <div class="float-card float-quiz">
+              <div class="fq-head">
+                <span>سؤال استدلالي</span>
+                <span class="pill pill-soft">تقييم فهم</span>
+              </div>
+              <p>أي الجمل الآتية جملة اسمية؟</p>
+              <div class="fq-opt">كتب الطالب الدرس.</div>
+              <div class="fq-opt is-correct"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> الطالبُ مجتهدٌ.</div>
+            </div>
+
+            <div class="float-card float-ai">
+              <span class="fc-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+              <div>
+                <strong>AI Studio</strong>
+                <small>توليد الملخصات</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat">
+            <div class="stat-value"><span data-count="8">0</span><small>مساقات</small></div>
+            <div class="stat-label">جاهزة في الإطلاق</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span data-count="33">0</span><small>فيديو</small></div>
+            <div class="stat-label">وملخص بصري</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span data-count="4">0</span><small>كليات</small></div>
+            <div class="stat-label">في خطة التوسع</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value"><span data-count="100">0</span><small>%</small></div>
+            <div class="stat-label">مجانية للطلبة</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item"><svg class="icon"><use href="#i-book"></use></svg> اللغة العربية 101</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-globe"></use></svg> اللغة الإنجليزية 101</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-cpu"></use></svg> مهارات الحاسوب</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-chart"></use></svg> الرياضيات 101</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-spark"></use></svg> الريادة والابتكار</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-landmark"></use></svg> الآثار الأردنية</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-hotel"></use></svg> إدارة الضيافة</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-globe"></use></svg> مقدمة في السياحة</span>
+        </div>
+        <div class="ticker-group">
+          <span class="ticker-item"><svg class="icon"><use href="#i-book"></use></svg> اللغة العربية 101</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-globe"></use></svg> اللغة الإنجليزية 101</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-cpu"></use></svg> مهارات الحاسوب</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-chart"></use></svg> الرياضيات 101</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-spark"></use></svg> الريادة والابتكار</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-landmark"></use></svg> الآثار الأردنية</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-hotel"></use></svg> إدارة الضيافة</span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-globe"></use></svg> مقدمة في السياحة</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         PROBLEM
+         ======================================================== -->
+    <section class="section problem" id="why">
+      <div class="container">
+        <div class="problem-grid">
+          <div class="problem-copy reveal">
+            <span class="kicker">المشكلة التي وُلدت منها SAL</span>
+            <h2>المحتوى موجود… لكن الفهم يتعثّر.</h2>
+            <p>
+              جزء كبير من المحتوى الأكاديمي يُقدَّم على هيئة ملفات طويلة، دون ترتيب منطقي أو تنسيق بصري مريح.
+              فيتحوّل وقت الدراسة إلى محاولة لفكّ جمود الصفحات، ويُجهد الطالب ويشتّت تركيزه قبل أن يصل إلى الفكرة.
+            </p>
+
+            <ul class="problem-points">
+              <li>
+                <span class="pp-num">01</span>
+                <div>
+                  <strong>جمود العرض</strong>
+                  <p>مادة شاملة لكن بلا تسلسل يوضّح من أين تبدأ، وما المفهوم الأساسي، وما التفصيل.</p>
+                </div>
+              </li>
+              <li>
+                <span class="pp-num">02</span>
+                <div>
+                  <strong>إجهاد بصري وتشتيت</strong>
+                  <p>خطوط متقاربة وألوان حادة ونصوص مكدّسة تجعل القراءة عملاً شاقاً بدل أن تكون تعلماً.</p>
+                </div>
+              </li>
+              <li>
+                <span class="pp-num">03</span>
+                <div>
+                  <strong>فهم غير مُقاس</strong>
+                  <p>الطالب يقرأ ويحفظ، لكنه لا يعرف إن كان قد استوعب فعلاً إلا في الامتحان.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="compare reveal" data-compare style="--delay:.1s">
+            <div class="compare-top">
+              <div class="demo-toggle" role="tablist" aria-label="مقارنة قبل وبعد SAL">
+                <button type="button" role="tab" aria-selected="true" data-panel-target="before">المحتوى التقليدي</button>
+                <button type="button" role="tab" aria-selected="false" data-panel-target="after">تجربة SAL</button>
+              </div>
+              <span class="compare-hint"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"></use></svg> جرّب التبديل</span>
+            </div>
+
+            <div class="comp-frame">
+              <div class="comp-panel is-active" data-panel="before">
+                <div class="reader">
+                  <div class="reader-head">
+                    <span class="reader-tag"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg> محتوى تقليدي</span>
+                    <span class="reader-page">صفحة 23 / 41</span>
+                  </div>
+                  <h4>مقدمة في المادة</h4>
+                  <p>
+                    تُظهر الملاحظات الميدانية أن جزءاً كبيراً من الكادر التعليمي يعطي الأولوية القصوى
+                    لإرفاق وتجميع المادة العلمية الشاملة دون إيلاء العناية الكافية لترتيب الأفكار،
+                    والتسلسل المنطقي للمفاهيم، والتنسيق البصري المريح للعين، مما ينتج عنه نمط
+                    تعليمي يتسم بالجمود وعدم السلاسة في إيصال المعلومات، وينعكس سلباً على فهم
+                    واستيعاب نسبة غير قليلة من الطلبة، ويتسبب في إجهادهم وتشتيت تركيزهم أثناء
+                    الدراسة الذاتية. <mark>وهنا تظهر الحاجة إلى حل يربط المحتوى المعتمد بأساليب عرض حديثة.</mark>
+                  </p>
+                  <p>
+                    ومن هنا برزت حاجة ملحة إلى ابتكار حل ريادي يربط بين المحتوى الأكاديمي المعتمد
+                    وبين أساليب العرض الحديثة التي تجعل التعلم أكثر متعة وسلاسة وفاعلية، مع مراعاة
+                    الفروق الفردية وأساليب التعلم المختلفة، وتوفير بيئة تعليمية ذاتية مجانية ومتاحة
+                    دائماً، وهو ما يشكل نقطة الانطلاق نحو إعادة تصور تجربة الطالب الجامعي.
+                  </p>
+                  <div class="reader-foot">
+                    <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+                    41 صفحة · بدون فهرس تفاعلي · بدون اختبار فهم
+                  </div>
+                </div>
+                <div class="comp-notes">
+                  <span class="note-chip note-bad"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg> بلا تسلسل بصري</span>
+                  <span class="note-chip note-bad"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg> جهد مضاعف</span>
+                  <span class="note-chip note-bad"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg> تركيز مشتّت</span>
+                </div>
+              </div>
+
+              <div class="comp-panel" data-panel="after">
+                <div class="sal-preview">
+                  <div class="pv-top">
+                    <span class="pv-brand"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> SAL · تجربة التعلم</span>
+                    <span class="pill pill-free">مجاني</span>
+                  </div>
+
+                  <div class="pv-course">
+                    <span class="pv-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+                    <div>
+                      <strong>اللغة العربية 101</strong>
+                      <small>3 وحدات · فيديو · بنك أسئلة</small>
+                    </div>
+                  </div>
+
+                  <div class="pv-chapter">
+                    <span>01</span>
+                    <div><strong>الجملة العربية وأركانها</strong><small>3 نقاط أساسية</small></div>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                  </div>
+                  <div class="pv-chapter">
+                    <span>02</span>
+                    <div><strong>الإملاء وعلامات الترقيم</strong><small>مفهوم أساسي + مثال</small></div>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                  </div>
+                  <div class="pv-chapter">
+                    <span>03</span>
+                    <div><strong>القراءة والتحليل</strong><small>فيديو 4 دقائق</small></div>
+                    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                  </div>
+
+                  <div class="pv-actions">
+                    <a class="btn btn-primary" href="#library">ابدأ التعلم</a>
+                    <span class="pv-progress">إنجاز 68%</span>
+                  </div>
+                </div>
+                <div class="comp-notes">
+                  <span class="note-chip note-good"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> تسلسل واضح</span>
+                  <span class="note-chip note-good"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> ألوان هادئة</span>
+                  <span class="note-chip note-good"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> اختبار استدلالي</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         HOW IT WORKS
+         ======================================================== -->
+    <section class="section how" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">مسار التعلم في SAL</span>
+          <h2>ثلاث خطوات من الصفحة إلى الفهم.</h2>
+          <p>لا نضيف عليك محتوى جديداً؛ نعيد تقديم المحتوى المعتمد نفسه بطريقة تجعل البدء أسهل والاستمرار أمتع.</p>
+        </div>
+
+        <div class="how-grid">
+          <article class="how-card reveal">
+            <span class="how-num">01</span>
+            <span class="how-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
+            <h3>اختر مساقك</h3>
+            <p>مكتبة مصنّفة للمساقات المشتركة ومساقات كلية السياحة والآثار، مع بحث سريع وتفاصيل واضحة لكل مساق.</p>
+            <span class="how-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> تغطية قابلة للتوسع</span>
+          </article>
+
+          <article class="how-card reveal" style="--delay:.08s">
+            <span class="how-num">02</span>
+            <span class="how-icon"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg></span>
+            <h3>تعلّم بصرياً</h3>
+            <p>ملخصات مرتبة بعناوين وألوان هادئة، وفيديو شارح مولّد بالذكاء الاصطناعي مع نص مرافق وتحكم بالسرعة.</p>
+            <span class="how-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> فيديو + ملخص في مكان واحد</span>
+          </article>
+
+          <article class="how-card reveal" style="--delay:.16s">
+            <span class="how-num">03</span>
+            <span class="how-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+            <h3>اختبر واحجز</h3>
+            <p>أسئلة استدلالية تكشف فهمك لا حفظك، ثم جلسة مباشرة مع شارح حقيقي عبر Microsoft Teams عند الحاجة.</p>
+            <span class="how-tag"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> من الفهم إلى التفاعل</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         LIBRARY
+         ======================================================== -->
+    <section class="section library" id="library">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div class="section-head-copy">
+            <span class="kicker">مكتبة المساقات</span>
+            <h2>اختر مساقك وابدأ الفهم.</h2>
+            <p>نغطي حالياً المساقات المشتركة التي يدرسها جميع طلبة الجامعة، ومساقات كلية السياحة والآثار لطلبة التخصص. التوسع قادم تدريجياً.</p>
+          </div>
+          <div class="section-head-aside">
+            <span class="pill pill-soft"><svg class="icon" aria-hidden="true"><use href="#i-graduation"></use></svg> الجامعة الأردنية</span>
+          </div>
+        </div>
+
+        <div class="library-toolbar">
+          <div class="segmented" id="libraryFilters" role="group" aria-label="تصفية المساقات">
+            <button type="button" data-filter="all" aria-pressed="true">كل المساقات</button>
+            <button type="button" data-filter="common" aria-pressed="false">المساقات المشتركة</button>
+            <button type="button" data-filter="tourism" aria-pressed="false">كلية السياحة والآثار</button>
+          </div>
+
+          <div class="library-search" id="librarySearchWrap">
+            <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input type="search" id="librarySearch" placeholder="ابحث بالاسم أو الرمز…" autocomplete="off" aria-label="بحث في مكتبة المساقات">
+            <button class="search-clear" type="button" id="librarySearchClear" aria-label="مسح البحث">
+              <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="library-count" id="libraryCount" aria-live="polite"></p>
+        <div class="course-grid" id="courseGrid"></div>
+
+        <div class="library-empty" id="libraryEmpty" hidden>
+          <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
+          <h3>لا يوجد مساق مطابق</h3>
+          <p>جرّب اسماً آخر أو رمز مساق، أو استعرض كل المساقات المتاحة.</p>
+          <button class="btn btn-soft btn-sm" type="button" id="libraryReset">عرض كل المساقات</button>
+        </div>
+
+        <div class="library-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <div>
+            <strong>لماذا لا نغطي كل المساقات بعد؟</strong>
+            نبدأ بالمساقات المشتركة ومساقات كلية السياحة والآثار لضمان جودة المحتوى والمراجعة البشرية،
+            ثم نتوسّع إلى كليات ومساقات أخرى. <a href="#join">أبلغنا بمساقك المطلوب</a>.
+          </div>
+        </div>
+
+        <div class="section-head section-head--split reveal" style="margin-top:52px;margin-bottom:24px">
+          <div class="section-head-copy">
+            <span class="kicker">على خطة التوسع</span>
+            <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem)">قادم إلى كليات أخرى.</h2>
+          </div>
+          <div class="section-head-aside">
+            <span class="pill"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg> قريباً</span>
+          </div>
+        </div>
+        <div class="course-grid" id="comingGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         VALUE
+         ======================================================== -->
+    <section class="section value" id="value">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">لماذا SAL</span>
+          <h2>ليست منصة أخرى… بل تجربة تعلم مختلفة.</h2>
+          <p>بنينا كل تفصيل حول سؤال واحد: كيف نجعل الطالب يفهم أسرع، بأقل إجهاد، ودون أن يدفع؟</p>
+        </div>
+
+        <div class="value-grid">
+          <article class="value-card reveal">
+            <span class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-unlock"></use></svg></span>
+            <h3>مجاني وحصري</h3>
+            <p>الملخصات والفيديوهات مجانية بالكامل، ومتاحة فقط لطلبة الجامعة الأردنية عبر التحقق بالبريد الجامعي.</p>
+          </article>
+          <article class="value-card reveal" style="--delay:.06s">
+            <span class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></span>
+            <h3>تصميم يريح العين</h3>
+            <p>ألوان هادئة، خط عربي واضح، وتباعد مدروس يقلّل إجهاد القراءة ويساعدك على البقاء مركّزاً.</p>
+          </article>
+          <article class="value-card reveal" style="--delay:.12s">
+            <span class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg></span>
+            <h3>تعلّم مرئي ومسموع</h3>
+            <p>فيديوهات مولّدة بالذكاء الاصطناعي، مع نص مرافق وتحكم بالسرعة، لإعادة تقديم المادة كما تسمع بودكاست.</p>
+          </article>
+          <article class="value-card reveal" style="--delay:.18s">
+            <span class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-brain"></use></svg></span>
+            <h3>من الفهم إلى التفاعل</h3>
+            <p>أسئلة استدلالية تشرح سبب الإجابة، وجلسات Teams مع شارح حقيقي عندما تحتاج لمسة أخيرة.</p>
+          </article>
+        </div>
+
+        <div class="advantage-band reveal">
+          <span class="adv-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-bolt"></use></svg></span>
+          <div>
+            <h3>ميزتنا التنافسية</h3>
+            <p>مجانية الخدمات الأساسية وحصرها بطلبة الجامعة الأردنية، مع ربط التعلم الذاتي بشرح بشري مباشر.</p>
+          </div>
+          <span class="pill pill-pro"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> 0 د.أ للأساسي</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         PRICING
+         ======================================================== -->
+    <section class="section pricing" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">اشتراك لكل مادة</span>
+          <h2>الأساسي مجاني. دائماً.</h2>
+          <p>لأن المعرفة حق لطلبة الجامعة الأردنية. الميزات المتقدمة اختيارية، وتُشترى للمادة الواحدة، وينتهي الاشتراك مع انتهاء الفصل الدراسي.</p>
+        </div>
+
+        <div class="price-grid">
+          <article class="price-card reveal">
+            <div class="price-card-top">
+              <div>
+                <h3>المتعلم</h3>
+                <span class="plan-label">لجميع طلبة الجامعة الأردنية</span>
+              </div>
+              <span class="pill pill-free">مجاني</span>
+            </div>
+            <div class="price-amount"><span>0</span><span class="currency">د.أ</span><span class="period">/ دائماً</span></div>
+            <p class="price-caption">كل ما تحتاجه للبدء بفهم المادة.</p>
+            <ul class="feature-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> ملخصات بصرية كاملة لكل مساق</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> فيديوهات الذكاء الاصطناعي مع النص</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> تتبّع تقدمك داخل المساقات</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> معاينة مجانية لبنك الأسئلة</li>
+              <li class="is-off"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg> جلسات شرح مباشرة عبر Teams</li>
+            </ul>
+            <button class="btn btn-primary btn-block" type="button" data-open-auth>ابدأ مجاناً</button>
+          </article>
+
+          <article class="price-card pro reveal" style="--delay:.08s">
+            <div class="price-card-top">
+              <div>
+                <h3>SAL Pro</h3>
+                <span class="plan-label">اشتراك للمادة الواحدة</span>
+              </div>
+              <span class="pro-badge"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkles"></use></svg> ميزات متقدمة</span>
+            </div>
+            <div class="price-amount">
+              <span id="proPrice">4.99</span>
+              <span class="currency">د.أ</span>
+              <span class="period" id="proPeriod">/ لكل مادة</span>
+            </div>
+            <p class="price-caption" id="proCaption">اشتراك واحد يغطي مادة واحدة كاملة.</p>
+            <p class="plan-term">
+              <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+              <span>ينتهي الاشتراك مع انتهاء الفصل الدراسي</span>
+            </p>
+            <ul class="feature-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> مادة واحدة كاملة طوال الفصل الدراسي</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> كل ميزات الخطة المجانية</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> بنك أسئلة كامل بميزة الاستدلال</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> تفسير سبب كل إجابة وتقييم الفهم</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> جلسات شرح مباشرة عبر Microsoft Teams</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> أولوية في المواعيد والدعم</li>
+            </ul>
+            <button class="btn btn-accent btn-block" type="button" id="proPlanBtn">جرّب Pro لمادة واحدة</button>
+          </article>
+        </div>
+
+        <p class="price-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          أسعار تجريبية لأغراض النموذج الأولي. لا تتم أي عملية دفع في هذا الموقع.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         VISION & MISSION
+         ======================================================== -->
+    <section class="section" id="vision">
+      <div class="container">
+        <div class="vision-band reveal">
+          <div class="vision-head">
+            <span class="kicker">الرؤية والرسالة</span>
+            <h2>لماذا وُجدت SAL؟</h2>
+            <p>
+              تبلورت الرؤية من مشكلة عشناها كطلبة في الجامعة: محتوى أكاديمي جامد، وضعف في الترتيب البصري والمنطقي.
+              فجاءت SAL لإعادة تقديم المحتوى المعتمد نفسه بتصميم هادئ وترتيب متدرّج وصوت مريح.
+            </p>
+          </div>
+
+          <div class="vision-grid">
+            <article class="vision-card">
+              <span class="vc-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+              <h3>الرسالة · Mission</h3>
+              <p>تقديم ملخصات وفيديوهات تعليمية مجانية مصممة بالذكاء الاصطناعي لطلبة الجامعة الأردنية، مع خدمات تفاعلية ومباشرة تعزز الاستيعاب.</p>
+            </article>
+            <article class="vision-card">
+              <span class="vc-icon"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></span>
+              <h3>الرؤية · Vision</h3>
+              <p>أن تصبح SAL المرجع الأول لطلبة الجامعة الأردنية في فهم موادهم الدراسية بسلاسة ومتعة، عبر تعلّم مرئي ومسموع مريح يشمل جميع المساقات والكليات.</p>
+            </article>
+          </div>
+
+          <div class="vision-values">
+            <div class="vision-value">
+              <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+              <div><strong>الوضوح</strong><span>معلومة منظّمة وتسلسل منطقي</span></div>
+            </div>
+            <div class="vision-value">
+              <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>
+              <div><strong>راحة المتعلم</strong><span>ألوان وخطوط تقلّل الإجهاد</span></div>
+            </div>
+            <div class="vision-value">
+              <svg class="icon" aria-hidden="true"><use href="#i-unlock"></use></svg>
+              <div><strong>إتاحة المعرفة</strong><span>مجاناً وحصرياً لطلبة الجامعة</span></div>
+            </div>
+            <div class="vision-value">
+              <svg class="icon" aria-hidden="true"><use href="#i-brain"></use></svg>
+              <div><strong>التفاعل الحقيقي</strong><span>أسئلة تقيس الفهم لا الحفظ</span></div>
+            </div>
+          </div>
+
+          <blockquote class="vision-quote">
+            «الميزة التنافسية الرئيسية هي مجانية الخدمات الأساسية وحصرها بطلبة الجامعة الأردنية، مع مرونة وتكامل بين التعلم الذاتي الرقمي والتفاعل الشخصي المباشر.»
+          </blockquote>
+
+          <div class="roadmap">
+            <div class="road-step is-now">
+              <div class="road-top">
+                <span class="road-phase">المرحلة الأولى</span>
+                <span class="road-status">الآن</span>
+              </div>
+              <h4>الانطلاق</h4>
+              <p>المساقات المشتركة لجميع الطلبة، ومساقات كلية السياحة والآثار لطلبة التخصص.</p>
+            </div>
+            <div class="road-step">
+              <div class="road-top">
+                <span class="road-phase">المرحلة الثانية</span>
+                <span class="road-status">قريباً</span>
+              </div>
+              <h4>التوسع</h4>
+              <p>كليات ومساقات تخصصية جديدة، وتوسيع بنك الأسئلة وجلسات الشرح المباشر.</p>
+            </div>
+            <div class="road-step">
+              <div class="road-top">
+                <span class="road-phase">المرحلة الثالثة</span>
+                <span class="road-status">الرؤية</span>
+              </div>
+              <h4>المرجع الأول</h4>
+              <p>تغطية جميع المساقات والكليات، لتصبح SAL الوجهة الأولى لفهم المواد بسلاسة ومتعة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         TEAM
+         ======================================================== -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">الفريق</span>
+          <h2>ثلاثة طلبة، وهدف واحد.</h2>
+          <p>فريق مادة الريادة والابتكار — شعبة 7، المجموعة 2. نعيش المشكلة التي نحلّها، ونبني الحل بأدوات العصر.</p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card reveal">
+            <span class="lead-badge">قائد الفريق</span>
+            <span class="team-avatar">ي</span>
+            <h3>يوسف هلال عيسى البدور</h3>
+            <span class="team-role">مطوّر الموقع ومصمّم المحتوى</span>
+            <p class="team-bio">يبني تجربة SAL من الواجهة إلى الفيديو، ويوظّف أدوات الذكاء الاصطناعي في إنتاج المحتوى البصري والتعليمي.</p>
+            <div class="team-tags"><span>تطوير الويب</span><span>تصميم بصري</span><span>AI</span></div>
+          </article>
+
+          <article class="team-card reveal" style="--delay:.07s">
+            <span class="team-avatar">ف</span>
+            <h3>فادي ايهاب اسكندر اللمع</h3>
+            <span class="team-role">إدارة الجلسات المباشرة</span>
+            <p class="team-bio">ينظّم جلسات Microsoft Teams، وينسّق المواعيد ويتابع بيانات المشتركين في الخدمات المدفوعة.</p>
+            <div class="team-tags"><span>تنظيم</span><span>Teams</span><span>تجربة الطالب</span></div>
+          </article>
+
+          <article class="team-card reveal" style="--delay:.14s">
+            <span class="team-avatar">ف</span>
+            <h3>فادي جهاد مرشد حداد</h3>
+            <span class="team-role">شارح محتوى</span>
+            <p class="team-bio">يقدّم الشروحات ويصمّم المحتوى التعليمي بمساعدة أدوات الذكاء الاصطناعي، مع مراجعة بشرية للدقة.</p>
+            <div class="team-tags"><span>شرح</span><span>محتوى</span><span>AI</span></div>
+          </article>
+        </div>
+
+        <div class="team-foot reveal">
+          <p><strong>مشروع طلابي</strong> لمادة الريادة والابتكار · الجامعة الأردنية · شعبة 7 / المجموعة 2</p>
+          <a class="btn btn-outline btn-sm" href="#join">تواصل مع الفريق</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         FAQ
+         ======================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="faq-grid">
+          <div class="faq-aside reveal">
+            <span class="kicker">أسئلة شائعة</span>
+            <h2>كل ما تحتاج معرفته قبل أن تبدأ.</h2>
+            <p>وضوح كامل من البداية: ما هو مجاني، لمن المنصة، وكيف تعمل الميزات المتقدمة.</p>
+
+            <div class="faq-contact">
+              <span class="fc-icon"><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></span>
+              <div>
+                <h3>لم تجد إجابتك؟</h3>
+                <p>أرسل سؤالك لفريق SAL وسنعود إليك.</p>
+              </div>
+              <a class="btn btn-soft btn-sm" href="mailto:sal.platform@ju.edu.jo">راسلنا</a>
+            </div>
+          </div>
+
+          <div class="faq-list reveal" style="--delay:.08s">
+            <details class="faq-item" name="sal-faq" open>
+              <summary>هل الخدمات الأساسية مجانية فعلاً؟ <span class="faq-plus" aria-hidden="true"></span></summary>
+              <div class="faq-answer">نعم. الملخصات البصرية وفيديوهات الذكاء الاصطناعي مجانية بالكامل لطلبة الجامعة الأردنية، دون رسوم أو اشتراك إجباري. الميزات المتقدمة فقط هي المدفوعة.</div>
+            </details>
+            <details class="faq-item" name="sal-faq">
+              <summary>من يحق له استخدام المنصة؟ <span class="faq-plus" aria-hidden="true"></span></summary>
+              <div class="faq-answer">طلبة الجامعة الأردنية المسجّلون حالياً. في هذا النموذج الأولي يتم التحقق من بريد ينتهي بـ @ju.edu.jo، والبيانات لا تُرسل إلى أي جهة.</div>
+            </details>
+            <details class="faq-item" name="sal-faq">
+              <summary>هل تغطون جميع المساقات؟ <span class="faq-plus" aria-hidden="true"></span></summary>
+              <div class="faq-answer">ليس بعد. نغطي حالياً المساقات المشتركة التي يدرسها جميع الطلبة، ومساقات كلية السياحة والآثار لطلبة التخصص. خطة التوسع تشمل كليات ومساقات أخرى تدريجياً.</div>
+            </details>
+            <details class="faq-item" name="sal-faq">
+              <summary>ما الفرق بين الخطة المجانية وSAL Pro؟ <span class="faq-plus" aria-hidden="true"></span></summary>
+              <div class="faq-answer">المجاني يشمل الملخصات والفيديوهات لكل المساقات. Pro اشتراك اختياري للمادة الواحدة يضيف بنك الأسئلة التفاعلي بميزة الاستدلال وشرح أسباب الإجابات، إضافةً إلى جلسات شرح مباشرة مع شارح حقيقي عبر Microsoft Teams بموعد متفق عليه.</div>
+            </details>
+            <details class="faq-item" name="sal-faq">
+              <summary>كم مدة الاشتراك في SAL Pro؟ <span class="faq-plus" aria-hidden="true"></span></summary>
+              <div class="faq-answer">الاشتراك يُدفع مرة واحدة للمادة الواحدة، وينتهي تلقائياً مع انتهاء الفصل الدراسي — لا يوجد تجديد شهري أو سنوي. وإذا احتجت مادة أخرى في الفصل نفسه، تشترك فيها منفصلة.</div>
+            </details>
+            <details class="faq-item" name="sal-faq">
+              <summary>هل الفيديوهات بديل عن المحاضرات الرسمية؟ <span class="faq-plus" aria-hidden="true"></span></summary>
+              <div class="faq-answer">لا. SAL مساعد تعليمي يكمّل المحاضرة ويعيد ترتيب المادة بطريقة أوضح. المحتوى يُراجع بشرياً، ويبقى المرجع الرسمي هو المادة والهيئة التدريسية.</div>
+            </details>
+            <details class="faq-item" name="sal-faq">
+              <summary>كيف أحجز جلسة شرح عبر Teams؟ <span class="faq-plus" aria-hidden="true"></span></summary>
+              <div class="faq-answer">من صفحة المساق اختر تبويب «جلسة مباشرة»، ثم حدّد اليوم والوقت المناسبين واملأ بياناتك. ستحصل على بطاقة تأكيد وملف تقويم يمكنك إضافته إلى تقويمك.</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         CTA / JOIN
+         ======================================================== -->
+    <div class="cta-wrap" id="join">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div class="cta-copy">
+            <span class="kicker">ابدأ الآن</span>
+            <h2>جاهز تدرس بذكاء، لا بجهد مضاعف؟</h2>
+            <p>تحقّق من أهليتك بالبريد الجامعي، وانضم لقائمة الطلبة الذين سيجربون SAL أولاً. مجاني، وبلا التزام.</p>
+          </div>
+
+          <div>
+            <form class="lead-form" id="leadForm" novalidate>
+              <label for="leadEmail">بريدك الجامعي</label>
+              <div class="lead-input">
+                <input type="email" id="leadEmail" placeholder="name@ju.edu.jo" autocomplete="email" dir="ltr">
+                <button class="btn btn-accent" type="submit">تحقّق من أهليتي</button>
+              </div>
+              <p class="lead-error" id="leadError">أدخل بريداً جامعياً صحيحاً ينتهي بـ @ju.edu.jo</p>
+              <div class="lead-success" id="leadSuccess" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+                <span>أنت مؤهل للانضمام إلى SAL. سنتواصل معك عند إطلاق النسخة الكاملة.</span>
+              </div>
+              <p class="lead-note">
+                <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+                حصري لطلبة الجامعة الأردنية · لا نشارك بريدك مع أي جهة.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /homeView -->
+
+  <!-- Course detail view (rendered by JS) -->
+  <div id="courseView" hidden></div>
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-badge">
+          <img src="assets/sal-logo.svg" alt="Super Assisted Learning" width="440" height="420">
+        </span>
+        <p>منصة تعليمية طلابية تعيد تقديم المحتوى الجامعي بملخصات بصرية وفيديوهات ذكية، لطلبة الجامعة الأردنية، مجاناً.</p>
+        <span class="footer-ju"><svg class="icon" aria-hidden="true"><use href="#i-graduation"></use></svg> الجامعة الأردنية · عمّان</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>المنصة</h4>
+        <ul class="footer-links">
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#library">مكتبة المساقات</a></li>
+          <li><a href="#pricing">الأسعار</a></li>
+          <li><a href="#vision">الرؤية والرسالة</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>تعرّف علينا</h4>
+        <ul class="footer-links">
+          <li><a href="#why">لماذا SAL</a></li>
+          <li><a href="#team">الفريق</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
+          <li><a href="#join">انضم للقائمة</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>تواصل</h4>
+        <div class="footer-contact">
+          <a href="mailto:sal.platform@ju.edu.jo"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> sal.platform@ju.edu.jo</a>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg> جلسات Teams بموعد متفق عليه</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> مشروع طلابي — نموذج أولي</span>
+        </div>
+        <div class="footer-social">
+          <a href="#join" data-social="instagram" aria-label="إنستغرام SAL — قريباً"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+          <a href="#join" data-social="linkedin" aria-label="لينكدإن SAL — قريباً"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a>
+          <a href="#join" data-social="youtube" aria-label="يوتيوب SAL — قريباً"><svg class="icon" aria-hidden="true"><use href="#i-youtube"></use></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Super Assisted Learning (SAL). جميع الحقوق محفوظة.</p>
+      <p class="footer-demo-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> محتوى تعليمي مساعد وليس بديلاً عن المحاضرات الرسمية.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     AUTH MODAL
+     ============================================================ -->
+<div class="modal" id="authModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="modal-close" type="button" data-close-modal aria-label="إغلاق">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+
+    <div id="authFormView">
+      <span class="modal-brand"><img src="assets/sal-logo.svg" alt="Super Assisted Learning" width="440" height="420"></span>
+      <div class="modal-icon"><svg class="icon" aria-hidden="true"><use href="#i-graduation"></use></svg></div>
+      <h2 id="authTitle">تحقّق أنك من طلبة الجامعة الأردنية</h2>
+      <p class="modal-desc">الخدمات الأساسية مجانية بالكامل، لكنها حصرية لطلبة الجامعة الأردنية. أدخل بياناتك الجامعية للمتابعة.</p>
+
+      <form class="auth-form" id="authForm" novalidate>
+        <div class="field">
+          <label for="authName">الاسم الكامل</label>
+          <input type="text" id="authName" placeholder="مثال: يوسف هلال البدور" autocomplete="name">
+          <span class="field-error" data-error-for="authName">أدخل اسمك الكامل.</span>
+        </div>
+        <div class="field">
+          <label for="authEmail">البريد الجامعي</label>
+          <input type="email" id="authEmail" placeholder="name@ju.edu.jo" autocomplete="email" dir="ltr">
+          <span class="field-error" data-error-for="authEmail">يجب أن ينتهي البريد بـ @ju.edu.jo</span>
+        </div>
+        <div class="field">
+          <label for="authId">الرقم الجامعي</label>
+          <input type="text" id="authId" placeholder="7 أرقام" inputmode="numeric" maxlength="7" autocomplete="off" dir="ltr">
+          <span class="field-error" data-error-for="authId">الرقم الجامعي يتكوّن من 7 أرقام.</span>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" id="authTerms">
+          <span>أؤكد أنني طالب/ة مسجّل/ة في الجامعة الأردنية وأوافق على استخدام بياناتي للتحقق فقط.</span>
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">تحقّق وابدأ التعلم</button>
+        <p class="auth-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+          نموذج تجريبي: لا يتم إرسال بياناتك إلى أي خادم، وتبقى في متصفحك فقط.
+        </p>
+      </form>
+    </div>
+
+    <div id="authAccountView" hidden>
+      <span class="modal-brand"><img src="assets/sal-logo.svg" alt="Super Assisted Learning" width="440" height="420"></span>
+      <div class="auth-success is-visible">
+        <span class="success-big"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+        <h3>أهلاً بك في SAL</h3>
+        <p>تم التحقق من كونك طالباً في الجامعة الأردنية. يمكنك الآن استكشاف المساقات وتجربة الميزات التفاعلية.</p>
+      </div>
+      <div class="account-card">
+        <span class="account-avatar" id="accountInitial">ط</span>
+        <div>
+          <strong id="accountName">طالب الجامعة الأردنية</strong>
+          <span id="accountEmail">name@ju.edu.jo</span>
+        </div>
+      </div>
+      <div class="account-status">
+        <span>عضوية SAL</span>
+        <span class="status-pill" id="accountPlan">مجاني</span>
+      </div>
+      <div class="account-status">
+        <span>الرقم الجامعي</span>
+        <strong id="accountId">—</strong>
+      </div>
+      <div class="account-actions">
+        <button class="btn btn-primary" type="button" id="accountContinue">تابع التعلم</button>
+        <button class="btn btn-outline" type="button" id="accountLogout">تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PREMIUM MODAL
+     ============================================================ -->
+<div class="modal premium-modal" id="premiumModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card modal-card--wide" role="dialog" aria-modal="true" aria-labelledby="premiumTitle">
+    <button class="modal-close" type="button" data-close-modal aria-label="إغلاق">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+
+    <div class="premium-hero">
+      <span class="pill"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg> SAL Pro</span>
+      <h2 id="premiumTitle">افهم أعمق، وتحقّق من فهمك.</h2>
+      <p>ميزات متقدمة اختيارية لمادة واحدة: بنك أسئلة استدلالي كامل، وجلسات شرح مباشرة مع شارح حقيقي عبر Teams.</p>
+      <div class="premium-price">4.99 <small>د.أ / لكل مادة</small></div>
+      <p class="premium-term">
+        <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+        ينتهي الاشتراك مع انتهاء الفصل الدراسي.
+      </p>
+    </div>
+
+    <ul class="premium-list">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> كل أسئلة المساق مع تفسير «لماذا هذه الإجابة؟»</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> تقييم فوري لنقاط القوة والضعف في فهمك</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> حجز جلسة Teams مع شارح حقيقي بموعد تختاره</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg> أولوية في المواعيد وتذكير قبل الجلسة</li>
+    </ul>
+
+    <button class="btn btn-primary btn-block" type="button" id="premiumActivateBtn">فعّل النسخة التجريبية من Pro</button>
+    <p class="premium-demo-note">
+      <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+      وضع تجريبي بالكامل: لا توجد عملية دفع، والتفعيل يفتح الميزات داخل هذا المتصفح فقط.
+    </p>
+  </div>
+</div>
+
+<div class="toast-host" id="toastHost" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
