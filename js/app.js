@@ -527,8 +527,8 @@
         "<h3>" + esc(course.title) + "</h3>" +
         '<p class="course-desc">' + esc(course.description) + "</p>" +
         '<div class="course-meta">' +
-          "<span>" + icon("book") + " " + course.lessons + " وحدات</span>" +
-          "<span>" + icon("video") + " " + course.videos + " فيديوهات</span>" +
+          "<span>" + icon("book") + " " + unitLabel(course.lessons) + "</span>" +
+          "<span>" + icon("video") + " " + videoLabel(course.videos) + "</span>" +
           "<span>" + icon("clock") + " " + course.hours + " ساعات</span>" +
         "</div>" +
         progressHTML +
@@ -651,7 +651,7 @@
     var bar = $("#courseProgressBar");
     if (orb) orb.style.setProperty("--p", pct);
     if (value) value.textContent = pct + "%";
-    if (caption) caption.innerHTML = "أكملت <strong>" + read + "</strong> من " + course.summary.length + " أقسام";
+    if (caption) caption.innerHTML = "أكملت <strong>" + read + "</strong> من " + sectionsLabel(course.summary.length);
     if (bar) bar.style.width = pct + "%";
   }
 
@@ -659,7 +659,25 @@
      COURSE RENDERING
      ============================================================ */
   function categoryLabel(course) {
-    return course.category === "tourism" ? "كلية السياحة والآثار" : "مساق مشترك";
+    return course.categoryLabel || (course.category === "tourism" ? "الإدارة السياحية" : "مساق مشترك");
+  }
+
+  function unitLabel(count) {
+    if (count === 1) return "وحدة واحدة";
+    if (count === 2) return "وحدتان";
+    return count + " وحدات";
+  }
+
+  function videoLabel(count) {
+    if (count === 1) return "فيديو واحد";
+    if (count === 2) return "فيديوهان";
+    return count + " فيديوهات";
+  }
+
+  function sectionsLabel(count) {
+    if (count === 1) return "قسم واحد";
+    if (count === 2) return "قسمين";
+    return count + " أقسام";
   }
 
   function summarySectionHTML(course, section, index) {
@@ -703,7 +721,7 @@
           "<div>" +
             '<span class="panel-kicker">' + icon("sparkles") + " ملخص بصري مولّد ومراجع</span>" +
             "<h2>الملخص البصري</h2>" +
-            "<p>ثلاثة أقسام مرتبة من الفكرة إلى التطبيق. افتح كل قسم، اقرأ النقاط، وثبّت المفهوم الأساسي.</p>" +
+            "<p>" + (course.summary.length === 1 ? "قسم واحد مرتب من الفكرة إلى التطبيق. افتحه، اقرأ النقاط، وثبّت المفهوم الأساسي." : "أقسام مرتبة من الفكرة إلى التطبيق. افتح كل قسم، اقرأ النقاط، وثبّت المفهوم الأساسي.") + "</p>" +
           "</div>" +
           '<div class="panel-head-actions">' +
             '<button class="btn btn-outline btn-sm" type="button" id="printSummary">' + icon("download") + " طباعة / PDF</button>" +
@@ -745,7 +763,7 @@
         '<div class="side-card">' +
           '<div class="side-card-head"><h3>تقدمك</h3><span class="pill ' + (state.premium ? "pill-pro" : "pill-soft") + '">' + premiumLabel() + "</span></div>" +
           '<div class="progress-orb" id="courseProgressOrb" style="--p:' + pct + '"><span id="courseProgressValue">' + pct + "%</span></div>" +
-          '<p class="progress-caption" id="courseProgressCaption">أكملت <strong>' + read + "</strong> من " + course.summary.length + " أقسام</p>" +
+          '<p class="progress-caption" id="courseProgressCaption">أكملت <strong>' + read + "</strong> من " + sectionsLabel(course.summary.length) + "</p>" +
           '<div class="side-progress"><div class="progress-track"><span id="courseProgressBar" style="width:' + pct + '%"></span></div></div>' +
         "</div>" +
         '<div class="side-card">' +
@@ -790,8 +808,8 @@
               "<h1>" + esc(course.title) + "</h1>" +
               '<p class="course-hero-desc">' + esc(course.description) + "</p>" +
               '<div class="course-hero-meta">' +
-                "<span>" + icon("book") + " " + course.lessons + " وحدات</span>" +
-                "<span>" + icon("video") + " " + course.videos + " فيديوهات</span>" +
+                "<span>" + icon("book") + " " + unitLabel(course.lessons) + "</span>" +
+                "<span>" + icon("video") + " " + videoLabel(course.videos) + "</span>" +
                 "<span>" + icon("clock") + " " + course.hours + " ساعات</span>" +
                 "<span>" + icon("brain") + " " + course.quiz.length + " أسئلة استدلالية</span>" +
                 "<span>" + icon("target") + " " + esc(course.level) + "</span>" +
@@ -833,7 +851,7 @@
   function initCourse(course, tab) {
     renderQuizContent(course);
     renderBookingPanel(course);
-    initPlayer(course);
+    if (!course.video) initPlayer(course);
     bindCourseTabsKeyboard();
     setTab(tab || "summary", { updateHash: false, scroll: false });
   }
@@ -994,49 +1012,82 @@
      VIDEO PLAYER
      ============================================================ */
   function buildScenes(course) {
-    var s = course.summary;
-    var chips = [course.code, course.categoryLabel, course.lessons + " وحدات"];
-    return [
-      {
-        kicker: "المشهد الأول · إطار سريع",
-        title: course.title + " في أربع دقائق",
-        text: course.description,
-        chips: chips,
-        cards: [s[0].title, s[1].title, s[2].title],
-        caption: "في هذا الفيديو نعيد تقديم مادتك على ثلاث محطات: الفكرة الأساسية، ثم المفهوم، ثم التطبيق."
-      },
-      {
-        kicker: "المشهد الثاني · الفكرة الأساسية",
-        title: s[0].title,
-        text: s[0].lead,
+    var s = course.summary || [];
+    var scenes = [];
+
+    scenes.push({
+      kicker: "المشهد الأول · إطار سريع",
+      title: course.title + " في ثلاث دقائق",
+      text: course.description,
+      chips: [course.code, course.categoryLabel, unitLabel(course.lessons)],
+      cards: s.map(function (section) { return section.title; }).slice(0, 3),
+      caption: "في هذا الفيديو نعيد تقديم مادتك عبر " + (s.length + 2) + " مشاهد: الفكرة الأساسية، ثم الملخص، ثم الخلاصة."
+    });
+
+    s.forEach(function (section, index) {
+      scenes.push({
+        kicker: "المحطة " + (index + 1) + " · ملخص بصري",
+        title: section.title,
+        text: section.lead,
         chips: [course.code, "ملخص بصري"],
-        cards: s[0].points.map(function (p) { return shortText(p, 88); }),
-        caption: s[0].lead + " " + s[0].points[0]
-      },
-      {
-        kicker: "المشهد الثالث · المفهوم الثاني",
-        title: s[1].title,
-        text: s[1].lead,
-        chips: [course.categoryLabel, "تطبيق"],
-        cards: s[1].points.map(function (p) { return shortText(p, 88); }),
-        caption: s[1].lead + " " + s[1].points[0]
-      },
-      {
-        kicker: "المشهد الرابع · الخلاصة",
-        title: "ثلاث أفكار تخرج بها",
-        text: "راجع المفاهيم الأساسية، ثم اختبر فهمك في بنك الأسئلة.",
-        chips: ["خلاصة", "مراجعة", "اختبار فهم"],
-        cards: [
-          s[0].key.term + ": " + shortText(s[0].key.text, 66),
-          s[1].key.term + ": " + shortText(s[1].key.text, 66),
-          s[2].key.term + ": " + shortText(s[2].key.text, 66)
-        ],
-        caption: "تذكّر: " + s[0].key.term + "، " + s[1].key.term + "، و" + s[2].key.term + ". حان وقت اختبار الفهم."
-      }
-    ];
+        cards: section.points.map(function (point) { return shortText(point, 88); }),
+        caption: section.lead + " " + section.points[0]
+      });
+    });
+
+    scenes.push({
+      kicker: "المشهد الأخير · الخلاصة",
+      title: "ماذا تخرج به",
+      text: "راجع المفاهيم الأساسية، ثم اختبر فهمك في بنك الأسئلة.",
+      chips: ["خلاصة", "مراجعة", "اختبار فهم"],
+      cards: s.map(function (section) { return section.key.term + ": " + shortText(section.key.text, 66); }),
+      caption: "تذكّر: " + s.map(function (section) { return section.key.term; }).join("، ") + ". حان وقت اختبار الفهم."
+    });
+
+    return scenes;
+  }
+
+  function courseVideoPanelHTML(course) {
+    var v = course.video;
+    return (
+      '<div class="panel-card">' +
+        '<div class="panel-head">' +
+          "<div>" +
+            '<span class="panel-kicker">' + icon("video") + " فيديو المساق</span>" +
+            "<h2>" + esc(v.title) + "</h2>" +
+            "<p>" + esc(v.note) + "</p>" +
+          "</div>" +
+          '<div class="panel-head-actions"><span class="pill pill-soft">' + icon("video") + " فيديو واحد · " + formatTime(v.duration) + "</span></div>" +
+        "</div>" +
+        '<div class="video-layout">' +
+          '<div class="course-video" id="courseVideoWrap">' +
+            '<video id="courseVideo" controls preload="metadata" playsinline controlslist="nodownload">' +
+              '<source src="' + esc(v.src) + '" type="video/mp4">' +
+              "متصفحك لا يدعم تشغيل ملفات الفيديو." +
+            "</video>" +
+          "</div>" +
+          '<div class="video-side">' +
+            '<div class="video-side-card">' +
+              "<h3>عن هذا الفيديو <span>" + esc(v.badge) + "</span></h3>" +
+              "<p>يمكنك التحكم بالتشغيل والتقديم والصوت وملء الشاشة من شريط التحكم داخل المشغّل. الفيديو يعمل محلياً دون اتصال بالإنترنت.</p>" +
+              '<div class="video-hint">' + icon("info") + " شاهد الفيديو كاملاً، ثم راجع الملخص البصري واختبر فهمك." + "</div>" +
+            "</div>" +
+            '<div class="video-side-card">' +
+              "<h3>ماذا بعد الفيديو؟ <span>مسارك</span></h3>" +
+              '<div class="side-links">' +
+                '<button class="side-link" type="button" data-goto-tab="quiz">' + icon("brain") + " اختبر فهمك بالأسئلة</button>" +
+                '<button class="side-link" type="button" data-goto-tab="summary">' + icon("book") + " راجع الملخص البصري</button>" +
+                '<button class="side-link" type="button" data-goto-tab="booking">' + icon("calendar") + " احجز جلسة Teams</button>" +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+      "</div>"
+    );
   }
 
   function videoPanelHTML(course) {
+    if (course.video) return courseVideoPanelHTML(course);
     var scenes = buildScenes(course);
     return (
       '<div class="panel-card">' +

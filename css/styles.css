@@ -7228,3 +7228,30 @@ section[id],
   display: none;
 }
 
+
+
+/* ============================================================
+   REAL COURSE VIDEO
+   ============================================================ */
+.course-video {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  background: #000;
+  box-shadow: var(--shadow-md);
+}
+
+.course-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+@media (max-width: 699px) {
+  .course-video {
+    border-radius: var(--radius);
+  }
+}
